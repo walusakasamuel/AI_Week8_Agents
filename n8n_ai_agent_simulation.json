@@ -1,0 +1,109 @@
+{
+    "name": "AutoParts_AI_Agent_Simulation",
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Production Event Trigger",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "id": "2",
+            "name": "Quality Inspection Agent",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                500,
+                300
+            ],
+            "parameters": {
+                "code": "return [{ quality_flag: Math.random() > 0.85 ? 'defect' : 'ok' }];"
+            }
+        },
+        {
+            "id": "3",
+            "name": "Predictive Maintenance Agent",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                750,
+                150
+            ],
+            "parameters": {
+                "code": "return [{ downtime_risk: Math.random() > 0.70 ? 'high' : 'low' }];"
+            }
+        },
+        {
+            "id": "4",
+            "name": "Routing Logic",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                750,
+                450
+            ],
+            "parameters": {
+                "conditions": {
+                    "string": [
+                        {
+                            "value1": "={{ $json.quality_flag }}",
+                            "operation": "equal",
+                            "value2": "defect"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "5",
+            "name": "Notify Supervisor",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                1000,
+                450
+            ],
+            "parameters": {
+                "code": "return [{ message: 'Defective item detected. Supervisor notified.' }];"
+            }
+        }
+    ],
+    "connections": {
+        "1": {
+            "main": [
+                {
+                    "node": "2",
+                    "type": "main",
+                    "index": 0
+                },
+                {
+                    "node": "3",
+                    "type": "main",
+                    "index": 0
+                }
+            ]
+        },
+        "2": {
+            "main": [
+                {
+                    "node": "4",
+                    "type": "main",
+                    "index": 0
+                }
+            ]
+        },
+        "4": {
+            "main": [
+                {
+                    "node": "5",
+                    "type": "main",
+                    "index": 0
+                }
+            ]
+        }
+    }
+}
